@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bambu Money LLC | iPhone app studio</title>
+  <meta name="description" content="Bambu Money is an independent studio making iPhone apps, starting with GTFO Your Phone.">
+  <meta name="theme-color" content="#fafbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d130f" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bambu Money LLC">
+  <meta property="og:description" content="An independent studio making iPhone apps.">
+  <meta property="og:site_name" content="Bambu Money">
+  <!-- og:image must be an absolute URL. Switch to your custom domain once it's live. -->
+  <meta property="og:image" content="https://mnickle55.github.io/bambu-site/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="./">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>Bambu Money</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#apps">Apps</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Bambu Money makes apps for iOS.</h1>
+        <p>An independent studio. Our first app is GTFO Your Phone.</p>
+      </div>
+    </section>
+
+    <section id="apps" class="section">
+      <div class="container section-grid">
+        <h2 class="section-label">Apps</h2>
+
+        <div class="app-list">
+          <!-- To add another app, copy this whole <article> and change the logo, name, text, and link. -->
+          <article class="app-panel">
+            <img class="app-panel__logo" src="assets/gtfo-your-phone.webp" alt="GTFO Your Phone logo" width="720" height="720">
+            <div>
+              <h3>GTFO Your Phone</h3>
+              <p class="app-panel__text">The screen time app that roasts you. Pick the apps, set a limit, and get called out when your time is up.</p>
+              <dl class="app-meta">
+                <div><dt>Platform</dt><dd>iPhone</dd></div>
+                <div><dt>Price</dt><dd>Free</dd></div>
+              </dl>
+              <!-- TODO: replace # with your App Store URL when the app is live -->
+              <a class="app-panel__action" href="#">View on the App Store</a>
+            </div>
+          </article>
+
+          <p class="app-list__note">More apps are in the works...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container section-grid">
+        <h2 class="section-label">About</h2>
+        <p class="statement">Bambu Money LLC designs and builds mobile apps. We favor clean design and respect for your privacy.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container section-grid">
+        <h2 class="section-label">Contact</h2>
+        <div>
+          <p class="contact-lead">Questions, feedback, or support requests:</p>
+          <a class="contact-mail" href="mailto:support@bambu.money">support@bambu.money</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Bambu Money LLC</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="privacy.html#terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,456 @@
+/* Bambu Money LLC
+   One quiet studio shell. The apps bring the color. */
+
+:root {
+  --bg: #fafbf9;
+  --text: #14201a;
+  --muted: #5f6d65;
+  --line: #dde3dc;
+  --accent: #1f6b45;
+  --accent-strong: #154d31;
+
+  /* Colors borrowed from the GTFO Your Phone logo, used only inside its panel */
+  --gtfo-bg: #000;
+  --gtfo-cream: #f3efe2;
+  --gtfo-red: #ff2a1f;
+
+  --font: "Familjen Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d130f;
+    --text: #e9efe9;
+    --muted: #93a398;
+    --line: #243029;
+    --accent: #5fcf94;
+    --accent-strong: #8be3b2;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: min(1120px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.wordmark img {
+  border-radius: 7px;
+}
+
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  padding: 0.5rem var(--gutter) 1rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav.is-open {
+  display: flex;
+}
+
+.site-nav a {
+  padding: 0.6rem 0;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+}
+
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  margin-right: -10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+/* Pages without a toggle (privacy) show their links inline */
+.site-nav--inline {
+  display: flex;
+  position: static;
+  flex-direction: row;
+  gap: 1.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+@media (min-width: 720px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: 1.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .site-nav a {
+    padding: 0;
+  }
+}
+
+/* Hero */
+
+.hero {
+  padding: clamp(4rem, 12vw, 9rem) 0 clamp(3.5rem, 9vw, 6.5rem);
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero p {
+  margin: 1.75rem 0 0;
+  max-width: 34rem;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  color: var(--muted);
+}
+
+/* Sections: label in the left column, content in the right */
+
+.section {
+  border-top: 1px solid var(--line);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.section-grid {
+  display: grid;
+  gap: 1.5rem 2rem;
+}
+
+.section-label {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+}
+
+@media (min-width: 860px) {
+  .section-grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .section-label {
+    padding-top: 0.35rem;
+  }
+}
+
+/* App panel. Add one per app; the logo supplies its own color. */
+
+.app-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.app-panel {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  color: var(--gtfo-cream);
+  background: var(--gtfo-bg);
+  border-radius: 24px;
+}
+
+.app-panel__logo {
+  width: min(100%, 340px);
+  height: auto;
+  aspect-ratio: 1;
+  justify-self: center;
+  object-fit: contain;
+}
+
+.app-panel h3 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.app-panel__text {
+  margin: 1rem 0 0;
+  max-width: 28rem;
+  color: color-mix(in srgb, var(--gtfo-cream) 78%, transparent);
+}
+
+.app-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 2.25rem;
+  margin: 1.75rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--gtfo-cream) 22%, transparent);
+}
+
+.app-meta div {
+  min-width: 5rem;
+}
+
+.app-meta dt {
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--gtfo-cream) 58%, transparent);
+}
+
+.app-meta dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.app-panel__action {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.75rem 1.4rem;
+  font-weight: 600;
+  color: var(--gtfo-bg);
+  text-decoration: none;
+  background: var(--gtfo-cream);
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-panel__action:hover {
+  color: #fff;
+  background: var(--gtfo-red);
+}
+
+.app-panel a:focus-visible {
+  outline-color: var(--gtfo-cream);
+}
+
+.app-list__note {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+@media (min-width: 760px) {
+  .app-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: 3rem;
+  }
+
+  .app-panel__logo {
+    order: 2;
+  }
+}
+
+/* About + contact copy */
+
+.statement {
+  margin: 0;
+  max-width: 30ch;
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.contact-lead {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.contact-mail {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.contact-mail:hover {
+  color: var(--accent);
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.75rem 0 2.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-nav a {
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Legal pages */
+
+.legal {
+  padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 8vw, 6rem);
+}
+
+.legal .prose {
+  max-width: 40rem;
+}
+
+.legal h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.legal h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.legal p {
+  margin: 0 0 1rem;
+}
+
+.legal .updated {
+  margin-bottom: 2rem;
+  color: var(--muted);
+}
+
+.legal a {
+  color: var(--accent);
+}
+
+.legal .terms-title {
+  margin-top: 4.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .app-panel__action {
+    transition: none;
+  }
+}
