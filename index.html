@@ -44,28 +44,33 @@
   <main>
     <section class="hero">
       <div class="container">
-        <h1>Bambu Money makes apps for iOS.</h1>
-        <p>An independent studio. Our first app is GTFO Your Phone.</p>
+        <h1>Apps designed to make your life better</h1>
+        <p>Bambu Money LLC is a small app studio trying to make the world a better place with beautiful software.</p>
       </div>
     </section>
 
     <section id="apps" class="section">
-      <div class="container section-grid">
+      <div class="container">
         <h2 class="section-label">Apps</h2>
 
         <div class="app-list">
-          <!-- To add another app, copy this whole <article> and change the logo, name, text, and link. -->
-          <article class="app-panel">
-            <img class="app-panel__logo" src="assets/gtfo-your-phone.webp" alt="GTFO Your Phone logo" width="720" height="720">
+          <!-- To add another app, copy this whole <article class="app-panel"> and change the logo, name, text, and links. -->
+          <article class="app-panel app-panel--home">
+            <span class="app-panel__icon">
+              <img src="assets/gtfo-your-phone.webp" alt="" width="180" height="180">
+            </span>
             <div>
               <h3>GTFO Your Phone</h3>
-              <p class="app-panel__text">The screen time app that roasts you. Pick the apps, set a limit, and get called out when your time is up.</p>
+              <p class="app-panel__text">The screen time app that roasts you. Pick your apps, set a limit, and get called out when your time is up.</p>
               <dl class="app-meta">
                 <div><dt>Platform</dt><dd>iPhone</dd></div>
                 <div><dt>Price</dt><dd>Free</dd></div>
               </dl>
-              <!-- TODO: replace # with your App Store URL when the app is live -->
-              <a class="app-panel__action" href="#">View on the App Store</a>
+              <div class="app-panel__actions">
+                <a class="app-panel__action" href="gtfo-your-phone/">Learn more</a>
+                <!-- TODO: replace # with your App Store URL when the app is live -->
+                <a class="app-panel__action app-panel__action--secondary" href="#">View on the App Store</a>
+              </div>
             </div>
           </article>
 
@@ -75,19 +80,27 @@
     </section>
 
     <section id="about" class="section">
-      <div class="container section-grid">
+      <div class="container">
         <h2 class="section-label">About</h2>
-        <p class="statement">Bambu Money LLC designs and builds mobile apps. We favor clean design and respect for your privacy.</p>
+        <div class="about-person">
+          <img class="about-person__photo" src="assets/profile.jpg" alt="Mackenzie Nickle" width="320" height="240">
+          <div class="about-person__copy">
+            <h3 class="about-person__intro">Hi, I’m Mackenzie Nickle, founder of Bambu Money LLC</h3>
+            <div class="about-person__bio">
+              <p>I am an independent developer who enjoys building software that brings value to people’s lives.</p>
+              <p>My first app, GTFO Your Phone, is a Screen Time app for people who want to get off their phone and pay more attention to the world around them.</p>
+              <p>More apps are in the works...</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="contact" class="section">
-      <div class="container section-grid">
+      <div class="container">
         <h2 class="section-label">Contact</h2>
-        <div>
-          <p class="contact-lead">Questions, feedback, or support requests:</p>
-          <a class="contact-mail" href="mailto:support@bambu.money">support@bambu.money</a>
-        </div>
+        <p class="contact-lead">Questions, feedback, or support requests for any of our products:</p>
+        <a class="contact-mail" href="mailto:support@bambu.money">support@bambu.money</a>
       </div>
     </section>
   </main>
@@ -95,10 +108,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span id="year">2026</span> Bambu Money LLC</p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="privacy.html">Privacy</a>
-        <a href="privacy.html#terms">Terms</a>
-      </nav>
+      <a class="footer-mail" href="mailto:support@bambu.money">support@bambu.money</a>
     </div>
   </footer>
 </body>
