@@ -23,8 +23,3 @@ npm run dev
 ```
 
 Then open http://localhost:8000. Nodemon restarts the server when files change, and the browser live-reloads automatically.
-
-## To do
-
-- Replace the `#` App Store link in `index.html` once the app is live.
-- To add an app, copy the `<article class="app-panel">` block in `index.html`.
