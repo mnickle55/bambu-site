@@ -243,17 +243,17 @@ button:focus-visible {
 
 .app-panel--home {
   width: 100%;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 1fr;
   align-items: start;
-  gap: 1.25rem 1.75rem;
+  gap: 1.25rem;
   background: #1c1c1c;
 }
 
 /* iPhone home-screen style app icon */
 .app-panel__icon {
   display: block;
-  width: min(60vw, 220px);
-  height: min(60vw, 220px);
+  width: 112px;
+  height: 112px;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 22.37%;
@@ -372,15 +372,24 @@ button:focus-visible {
 .app-panel--page {
   width: 100%;
   margin-top: 0.5rem;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 1fr;
   align-items: start;
-  gap: 1.25rem 1.75rem;
+  gap: 1.25rem;
   background: #1c1c1c;
 }
 
-.app-panel--page .app-panel__icon {
-  width: min(60vw, 220px);
-  height: min(60vw, 220px);
+@media (min-width: 640px) {
+  .app-panel--home,
+  .app-panel--page {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem 1.75rem;
+  }
+
+  .app-panel--home .app-panel__icon,
+  .app-panel--page .app-panel__icon {
+    width: 180px;
+    height: 180px;
+  }
 }
 
 @media (min-width: 760px) {
